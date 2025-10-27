@@ -1,0 +1,231 @@
+<!DOCTYPE html> <!-- deklarasi tipe dokumen html-->
+<html lang="id"> <!-- elemen utama yang mewadahi seluruh halaman html-->
+<head> <!-- bagian "kepala" halaman yang berisi mengenai metadata dan pengaturan -->
+  <meta charset="UTF-8"> <!--untuk menentukan karakter dari encoding halaman-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- agar tampilan responsif di perangkat mobile -->
+  <title>Sistem Informasi Statistik - Kabupaten Madiun</title> <!-- judul yang akan muncul di tab browser -->
+  <style>
+    /* ======= GLOBAL STYLE ======= 
+    untuk mengatur tampilan dasar halaman seperti font, warna latar belakang, dan layout utama*/
+    
+    body { 
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif; /*Font Utama*/
+      background-color: #f1f5f9; /*warna latar belakang*/
+      color: #222; 
+      display: flex; /*agar body sebagai flex container*/
+      flex-direction: column; /*untuk menyusun elemen secara vertikal (header diatas dan main ada di bawah)*/
+      height: 100vh; /*agar tinggi halaman penuh*/
+    }
+
+    /* ======= HEADER ======= 
+    untuk menampilkan bagian atas halaman yang berisi logo dan judul utama*/
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 15px 40px;
+      display: flex; /*untuk menata logo dan teks agar sejajar secara horizontal*/
+      align-items: center; /*untuk menyelaraskan konten di tengah vertikal*/
+      justify-content: center; /*agar posisinya rata tengah horizontal*/
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2); /*memberikan efek bayangan lembut di bawah header*/
+    }
+
+    header img {
+      height: 60px; /*ukuran logo*/
+      margin-right: 15px; /*untuk mengatur jarak antara logo dengan teks*/
+    }
+
+    header h1 {
+      font-size: 26px; /*mengatur ukuran judul utama*/
+      margin: 0;
+    }
+
+    header h2 {
+      margin: 0;
+      font-size: 18px; /*mengatur ukuran sub judul*/
+      font-weight: normal;
+      opacity: 0.9; /*agar ada efek transparan*/
+    }
+
+    /* ======= MAIN LAYOUT ======= 
+    untuk mengatur posisi sidebar dan konten agar sejajar secara horizontal*/
+    main {
+      display: flex; /*agar sidebar dan konten bisa sejajar samping-sampingan*/
+      flex: 1; /*untuk mengisi sisa ruang vertikal*/
+    }
+
+     /* ======= SIDEBAR =======
+       Menampilkan menu navigasi di sisi kiri halaman */
+    .sidebar {
+      background-color: #00264d; /*Biru tua untuk sidebar*/
+      color: white;
+      width: 150px; /*Lebar sidebar*/
+      padding: 40px;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.1); /*Bayangan sisi kanan sidebar*/
+    }
+
+    .sidebar h3 {
+      font-size: 18px;
+      margin-top: 0;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #ffffff40; /*Garis pembatas bawah judul menu*/
+      padding-bottom: 8px;
+    }
+
+    .sidebar ul {
+      list-style: none; /*Menghapus bullet list*/
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar il {
+      padding: 1px;
+      cursor: pointer; /*Untuk mengubah kursor jadi tangan saat diarahkan*/
+      border-radius: 5px;
+      transition: background-color 0.3s; /*Efek animasi lembut saat hover*/
+      display: block;
+    }
+
+    .sidebar il:hover {
+      background-color: #0059b3; /*Warna berubah saat diarahkan*/
+    }
+
+    /* ======= KONTEN ======= 
+    bagian utama yang menampilkan tabel beserta isi informasi*/
+    .content {
+      flex: 1; /*untuk mengiisi ruang sisa di kanan sidebar*/
+      padding: 30px;
+      overflow-y: auto; /*agar dapat di scroll bila konten panjang*/
+    }
+
+    .content h2 {
+      text-align: center; /*agar judul tabel berada di tengah*/
+      color: #003366;
+      margin-bottom: 25px;
+    }
+
+    /* ======= TABEL ======= 
+    untuk mengatur tampilan tabel data penduduk*/
+    table {
+      width: 100%; /*agar lebar dari konten bisa memenuhi area konten*/
+      border-collapse: collapse; /*untuk menghapus jarak antar garis  tabel*/
+      background-color: white;
+      border-radius: 8px; /*agar sudut tabel membulat*/
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1); /*membuat efek bayangannya lembut*/
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: center; /*agar teks rata tengah*/
+      border-bottom: 1px solid #ddd; /*garis pembatas antar baris*/
+    }
+
+    th {
+      background-color: #0059b3;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #e8f2ff; /*efek saat kursor diarahkan ke baris*/
+      cursor: pointer;
+    }
+
+    tr.active {
+      background-color: #cde0ff !important; /*efek warna saat baris diklik*/
+    }
+
+    /*======= INFO ======
+    menampilkan teks yang muncul saat baris dipilih*/
+    #info {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #003366;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======= HEADER ======= 
+   bagian atas halaman yang menampilkan logo dan judul website-->
+  <header>
+    <img src="Logo_kabupaten_madiun.png" alt="Logo Kabupaten Madiun"> <!-- logo -->
+    <div>
+      <h1>SISTEM INFORMASI STATISTIK</h1> <!--judul utama-->
+      <h2>KABUPATEN MADIUN</h2> <!--sub judul-->
+    </div>
+  </header>
+
+  <!-- ======= MAIN ======= 
+   bagian utama yang berisi sidebar dan konten utama-->
+  <main>
+
+    <!-- SIDEBAR 
+     untuk menampilkan menu kategori data stastistik-->
+    <div class="sidebar">
+      <h3>Menu</h3>
+      <ul>
+        <il>Penduduk</il>
+        <il>Geografi dan Iklim</il>
+        <il>Pemerintahan</il>
+        <il>Sosial</il>
+        <il>Pertanian</il>
+        <il>Industri</il>
+        <il>Pariwisata</il>
+        <il>Keuangan</il>
+      </ul>
+    </div>
+
+    <!-- KONTEN 
+     bagian utama untuk menampilkan tabel data penduduk -->
+    <section class="content">
+      <h2>Tabel Penduduk Kabupaten Madiun</h2>
+      <table id="tabelData">
+        <tr>
+          <th>Kecamatan</th>
+          <th>Luas Wilayah (Km²)</th>
+          <th>Jumlah Penduduk</th>
+          <th>Kepadatan Penduduk</th>
+        </tr>
+        <!-- data baris tabel -->
+            <tr><td>Kebonsari</td><td>27,45</td><td>60.299</td><td>1.124</td></tr>
+            <tr><td>Geger</td><td>36,61</td><td>66.212</td><td>1.644</td></tr>
+            <tr><td>Dolopo</td><td>48,85</td><td>61.848</td><td>1.077</td></tr>
+            <tr><td>Dagangan</td><td>72,36</td><td>54.101</td><td>623</td></tr>
+            <tr><td>Wungu</td><td>45,54</td><td>59.532</td><td>1.285</td></tr>
+            <tr><td>Kare</td><td>190,85</td><td>34.360</td><td>154</td></tr>
+            <tr><td>Gemarang</td><td>101,97</td><td>35.837</td><td>309</td></tr>
+            <tr><td>Saradan</td><td>152,92</td><td>72.720</td><td>416</td></tr>
+            <tr><td>Pilangkenceng</td><td>81,14</td><td>55.988</td><td>613</td></tr>
+            <tr><td>Mejayan</td><td>55,22</td><td>47.451</td><td>778</td></tr>
+            <tr><td>Wonoasri</td><td>33,93</td><td>36.113</td><td>926</td></tr>
+            <tr><td>Balerejo</td><td>51,98</td><td>45.451</td><td>781</td></tr>
+            <tr><td>Madiun</td><td>35,93</td><td>39.613</td><td>1.056</td></tr>
+            <tr><td>Sawahan</td><td>22,15</td><td>25.931</td><td>1.094</td></tr>
+            <tr><td>Jiwan</td><td>33,76</td><td>58.796</td><td>1.734</td></tr>
+      </table>
+    </section>
+  </main>
+
+  <!-- ====== SCRIPT ======
+   untuk menambahkan interaksi di tabel agar baris dapat diklik-->
+  <script>
+    const rows = document.querySelectorAll("#tabelData tr"); /* mengambil semua baris pada tabel*/
+    const info = document.getElementById("info"); /*mengambil elemen info*/
+
+    /* loop semua baris tabel*/
+    rows.forEach((row, index) => {
+      if (index === 0) return; /* melewati baris pertama (header)*/
+      row.addEventListener("click", () => {
+        rows.forEach(r => r.classList.remove("active")); /* menghapus hightlight dari semua baris*/
+        row.classList.add("active"); /*menambahkan highlight pada baris yang diklik*/
+
+        const kecamatan = row.cells[0].textContent; /*mengambil nama kecamatan dari kolom pertama*/
+        info.textContent = `Kamu memilih data Kecamatan ${kecamatan}`; /*menampilkan info dibawah tabel*/
+      });
+    });
+  </script>
+
+</body>
+</html>
